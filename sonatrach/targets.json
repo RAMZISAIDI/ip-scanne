@@ -1,0 +1,77 @@
+{
+  "refresh_seconds": 30,
+  "auth": {
+    "enabled": true,
+    "username": "admin",
+    "password": "Sonatrach@2024"
+  },
+  "groups": [
+    {
+      "title": "Network Infrastructure",
+      "icon": "🌐",
+      "checks": [
+        { "type":"ping", "name":"Internet — Google DNS",       "host":"8.8.8.8" },
+        { "type":"ping", "name":"Internet — Cloudflare",       "host":"1.1.1.1" },
+        { "type":"ping", "name":"Nexus 7010 vPC (Core SW)",    "host":"192.168.1.1" },
+        { "type":"ping", "name":"Arista 7020SR (MLAG)",        "host":"192.168.1.2" },
+        { "type":"ping", "name":"OOB Management Switch",       "host":"192.168.1.3" },
+        { "type":"tcp",  "name":"Firewall (HTTPS Mgmt)",       "host":"192.168.1.254", "port":443 }
+      ]
+    },
+    {
+      "title": "Nutanix HCI Nodes",
+      "icon": "🖥️",
+      "checks": [
+        { "type":"ping", "name":"Nutanix Node A (NX-3460-G7)", "host":"192.168.1.10" },
+        { "type":"ping", "name":"Nutanix Node B (NX-3460-G7)", "host":"192.168.1.11" },
+        { "type":"ping", "name":"Nutanix Node C (NX-3460-G7)", "host":"192.168.1.12" },
+        { "type":"ping", "name":"Nutanix Node D (NX-3460-G7)", "host":"192.168.1.13" },
+        { "type":"tcp",  "name":"Prism Central (9440)",        "host":"192.168.1.10", "port":9440 },
+        { "type":"tcp",  "name":"Nutanix CVM (2100)",          "host":"192.168.1.10", "port":2100 }
+      ]
+    },
+    {
+      "title": "NetBackup 5250",
+      "icon": "💾",
+      "checks": [
+        { "type":"ping", "name":"NetBackup Master Server",     "host":"192.168.1.20" },
+        { "type":"tcp",  "name":"NetBackup Web UI (443)",      "host":"192.168.1.20", "port":443 },
+        { "type":"tcp",  "name":"NetBackup PBX (1556)",        "host":"192.168.1.20", "port":1556 },
+        { "type":"tcp",  "name":"NetBackup BPCD (13782)",      "host":"192.168.1.20", "port":13782 }
+      ]
+    },
+    {
+      "title": "Active Directory & Identity",
+      "icon": "🔐",
+      "checks": [
+        { "type":"ping", "name":"Domain Controller (Primary)", "host":"192.168.1.30" },
+        { "type":"tcp",  "name":"LDAP (389)",                  "host":"192.168.1.30", "port":389 },
+        { "type":"tcp",  "name":"LDAPS (636)",                 "host":"192.168.1.30", "port":636 },
+        { "type":"tcp",  "name":"Kerberos (88)",               "host":"192.168.1.30", "port":88 },
+        { "type":"tcp",  "name":"DNS (53)",                    "host":"192.168.1.30", "port":53 },
+        { "type":"tcp",  "name":"SMB / File Shares (445)",     "host":"192.168.1.30", "port":445 }
+      ]
+    },
+    {
+      "title": "Servers & Applications",
+      "icon": "⚙️",
+      "checks": [
+        { "type":"tcp",  "name":"SQL Server (1433)",           "host":"192.168.1.40", "port":1433 },
+        { "type":"tcp",  "name":"Exchange SMTP (25)",          "host":"192.168.1.41", "port":25 },
+        { "type":"tcp",  "name":"Exchange OWA (443)",          "host":"192.168.1.41", "port":443 },
+        { "type":"http", "name":"Intranet Web Portal",         "url":"http://intranet.sonatrach.local" },
+        { "type":"tcp",  "name":"VPN Gateway (1194)",          "host":"192.168.1.254", "port":1194 },
+        { "type":"tcp",  "name":"SEP Security Mgr (8014)",     "host":"192.168.1.50",  "port":8014 }
+      ]
+    },
+    {
+      "title": "Cloud & External",
+      "icon": "🌍",
+      "checks": [
+        { "type":"http", "name":"Azure Cloud Backup",          "url":"https://portal.azure.com" },
+        { "type":"http", "name":"Microsoft 365",               "url":"https://portal.office.com" },
+        { "type":"ping", "name":"Internet Relay Test",         "host":"8.8.4.4" }
+      ]
+    }
+  ]
+}
